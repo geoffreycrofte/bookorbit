@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ChevronLeft, ChevronRight, ChevronsUpDown } from '@lucide/vue'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { formatPercent } from '@/i18n/formatters'
 
 const { t } = useI18n()
 
@@ -122,6 +123,8 @@ watch(
         max="1"
         step="0.001"
         :value="fraction"
+        :aria-label="t('reader.footer.progress')"
+        :aria-valuetext="formatPercent(fraction)"
         :disabled="!!props.navigationLocked"
         @input="onSeek"
         class="w-full h-1 rounded-full appearance-none relative z-10 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
@@ -145,6 +148,7 @@ watch(
         v-model="goToValue"
         type="text"
         :placeholder="t('reader.footer.goToPlaceholder')"
+        :aria-label="t('reader.footer.jumpTooltip')"
         class="w-24 h-8 text-sm tabular-nums text-center bg-muted border border-border rounded-xs px-2 py-1 text-foreground outline-none focus:ring-1 focus:ring-primary"
         @keydown.enter="handleGoToSubmit"
         @keydown="handleGoToKeydown"

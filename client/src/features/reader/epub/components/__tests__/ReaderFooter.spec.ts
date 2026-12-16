@@ -21,6 +21,22 @@ const defaultProps = {
 }
 
 describe('ReaderFooter', () => {
+  it('names the progress slider and reads its value as a percentage', () => {
+    const wrapper = mount(ReaderFooter, { props: defaultProps, global: globalStubs })
+
+    const slider = wrapper.get('input[type="range"]')
+    expect(slider.attributes('aria-label')).toBe('Reading progress')
+    expect(slider.attributes('aria-valuetext')).toBe('33%')
+  })
+
+  it('names the jump field, which has only a placeholder for sighted users', async () => {
+    const wrapper = mount(ReaderFooter, { props: defaultProps, global: globalStubs })
+
+    await wrapper.get('button[aria-label="Jump to location"]').trigger('click')
+
+    expect(wrapper.get('input[type="text"]').attributes('aria-label')).toBe('Jump to % or page (e.g. 45 or p123)')
+  })
+
   it('disables previous button on first section and next button on last section', async () => {
     const first = mount(ReaderFooter, {
       props: {
