@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar'
 import AppSidebar from '@/components/AppSidebar.vue'
 import MobileShellBar from '@/components/MobileShellBar.vue'
@@ -13,6 +14,7 @@ import { useShellServices } from '@/composables/useShellServices'
 import { useThemeStore } from '@/stores/theme'
 
 const route = useRoute()
+const { t } = useI18n()
 const themeStore = useThemeStore()
 useAppStyleScope()
 useShellServices()
@@ -59,10 +61,28 @@ const viewKey = computed(() => {
   if (name === 'statistics-books') return route.fullPath
   return route.path
 })
+
+/**
+ * Keyboard and screen reader users would otherwise tab through the whole sidebar on every page.
+ * Focus moves to the scrolling view area itself, so the arrow keys and Page Down scroll the page
+ * from there. The router is left out: the link changes no route.
+ */
+function skipToContent(event: MouseEvent) {
+  event.preventDefault()
+  document.getElementById('app-content')?.focus()
+}
 </script>
 
 <template>
   <SidebarProvider class="app-shell min-h-svh" :class="themeStore.appliedBackgroundClass">
+    <a
+      href="#app-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:outline-2 focus:outline-ring"
+      data-testid="skip-to-content"
+      @click="skipToContent"
+    >
+      {{ t('components.appShell.skipToContent') }}
+    </a>
     <AppSidebar />
     <SidebarInset class="app-shell-inset flex flex-col h-svh overflow-hidden relative bg-transparent pb-(--shell-gap)">
       <div ref="shellGlow" aria-hidden="true" class="shell-glow" />
@@ -73,7 +93,9 @@ const viewKey = computed(() => {
 
       <!-- Independent View Area: every page scrolls here, without a document-level scrollbar. -->
       <div
-        class="app-shell-scroll ps-(--shell-content-gutter) pe-(--shell-gap) pt-(--shell-gap) flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth bg-transparent"
+        id="app-content"
+        tabindex="-1"
+        class="app-shell-scroll focus:outline-none ps-(--shell-content-gutter) pe-(--shell-gap) pt-(--shell-gap) flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth bg-transparent"
       >
         <router-view v-slot="{ Component }">
           <Transition name="page" mode="out-in">

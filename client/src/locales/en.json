@@ -13164,6 +13164,9 @@
       "surfaceBrightnessValue": "{value}%",
       "readingHistory": "History"
     },
+    "appShell": {
+      "skipToContent": "Skip to content"
+    },
     "sidebar": {
       "dashboard": "Dashboard",
       "authors": "Authors",
