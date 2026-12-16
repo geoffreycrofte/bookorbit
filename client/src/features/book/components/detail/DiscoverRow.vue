@@ -261,12 +261,14 @@ const editionCount = computed(() => formatNumber(props.editions.length))
       <div v-else class="flex items-center gap-1">
         <button
           class="h-6 w-6 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+          :aria-label="t('common.previous')"
           @click="handleScroll('left')"
         >
           <ChevronLeft :size="14" />
         </button>
         <button
           class="h-6 w-6 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+          :aria-label="t('common.next')"
           @click="handleScroll('right')"
         >
           <ChevronRight :size="14" />

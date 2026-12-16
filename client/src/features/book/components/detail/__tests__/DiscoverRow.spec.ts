@@ -77,6 +77,14 @@ describe('DiscoverRow', () => {
     expect(wrapper.find('[data-testid="discover-add-edition"]').exists()).toBe(false)
   })
 
+  it('names the scroll arrows for screen readers', async () => {
+    const wrapper = mountRow()
+    await flushPromises()
+
+    const labels = wrapper.findAll('button[aria-label]').map((button) => button.attributes('aria-label'))
+    expect(labels).toEqual(expect.arrayContaining([i18n.global.t('common.previous'), i18n.global.t('common.next')]))
+  })
+
   it('has no Editions tab for a book with no other edition', async () => {
     const wrapper = mountRow({ editions: [entry(7, 'Only', true)] })
     await flushPromises()

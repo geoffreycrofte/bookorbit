@@ -1651,6 +1651,7 @@ watch(
             </div>
             <button
               class="flex flex-1 items-center justify-center h-9 rounded-md border border-input bg-background text-sm hover:bg-muted transition-colors"
+              :aria-label="t('book.actions.addToCollection')"
               @click="addToCollectionOpen = true"
             >
               <Library class="size-3.5" />

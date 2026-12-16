@@ -458,3 +458,11 @@ describe('linking from the detail page', () => {
     expect(mountTab().findComponent({ name: 'DeleteBookDialog' }).props('linked')).toBe(false)
   })
 })
+
+describe('icon-only actions on the detail page', () => {
+  it('names the Add to Collection button for screen readers', () => {
+    const wrapper = mountTab()
+    const button = wrapper.find(`button[aria-label="${i18n.global.t('book.actions.addToCollection')}"]`)
+    expect(button.exists()).toBe(true)
+  })
+})
